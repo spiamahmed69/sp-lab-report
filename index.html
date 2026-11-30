@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="HESccmGz8hg_dftwj8ynqnFY2fNZpJ9VfKGwo3sAfIE">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Write Structured Lab Reports | SP Lab Report — SP Siam Ahmed Project</title>
+<meta name="description" content="Write structured lab reports in the browser — aim, theory, apparatus, procedure, observation tables, live calculations and a clean printable report. Free, no sign-up. An SP Siam Ahmed project.">
+<link rel="canonical" href="https://spiamahmed69.github.io/sp-lab-report/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="SP Siam Ahmed">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Write Structured Lab Reports | SP Lab Report — SP Siam Ahmed Project">
+<meta property="og:description" content="Structured lab report builder with observation tables, live calculations, print and export. Your reports stay on your device. A Nlith Agency project.">
+<meta property="og:url" content="https://spiamahmed69.github.io/sp-lab-report/">
+<meta property="og:image" content="https://spiamahmed69.github.io/sp-lab-report/favicon.svg">
+<meta property="og:site_name" content="SP Lab Report">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Write Structured Lab Reports | SP Lab Report — SP Siam Ahmed Project">
+<meta name="twitter:description" content="Lab report builder with observation tables, live calculations, print and export — free in the browser.">
+<meta name="theme-color" content="#0f452b">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SP Lab Report","url":"https://spiamahmed69.github.io/sp-lab-report/","description":"Write structured lab reports in the browser — aim, theory, apparatus, procedure, observation tables, live calculations and a clean printable report. Reports are saved only in the browser.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"SP Siam Ahmed","jobTitle":"Full Stack Web Developer","worksFor":{"@type":"Organization","name":"Nlith Agency","url":"https://nlith-agency.netlify.app/"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spiamahmed69.github.io/sp-lab-report/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab report builder</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f1e5" stroke-width="1.8" aria-hidden="true"><path d="M10 3h4M10.5 3v5.2L5 17a2.4 2.4 0 0 0 2.1 3.5h9.8A2.4 2.4 0 0 0 19 17l-5.5-8.8V3"/><path d="M7.5 14h9"/></svg></span><span><b>SP Lab Report</b><span>Write · Calculate · Print</span></span></a>
+<nav class="main-nav" aria-label="Main navigation">
+<a href="index.html" aria-current="page">Builder</a><a href="features.html">Features</a><a href="how-to.html">How to use</a><a href="faq.html">FAQ</a><a href="developer.html">Developer</a>
+</nav>
+</div></header>
+<main id="main">
+<h1>Write a proper lab report, step by step</h1>
+<p class="lede">SP Lab Report gives you the nine sections every school and college lab report needs — aim, theory, apparatus, procedure, observations, calculations, results, conclusion and references — with live calculations and a clean printout. Your reports are saved in your browser only; nothing is uploaded anywhere.</p>
+
+<div class="toolbar no-print">
+<button class="btn" type="button" id="print-report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>Print / Save as PDF</button>
+<button class="btn ghost" type="button" id="export-json">Export JSON</button>
+<button class="btn ghost" type="button" id="export-html">Export as HTML file</button>
+<button class="btn ghost" type="button" id="import-json">Import JSON</button>
+<input type="file" id="import-file" accept=".json,application/json" class="sr-only" aria-label="Choose a lab report JSON file to import">
+<span class="spacer"></span>
+<span class="save-state" id="save-state" aria-live="polite"></span>
+</div>
+<p class="error no-print" id="import-error" role="alert"></p>
+
+<div class="tabs no-print" role="group" aria-label="Editor or preview">
+<button type="button" id="tab-edit" aria-pressed="true">Edit report</button>
+<button type="button" id="tab-preview" aria-pressed="false">Preview report</button>
+</div>
+
+<div class="app-grid">
+<aside class="card no-print" aria-label="Your reports">
+<h2>My reports</h2>
+<p class="empty" id="no-reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><br>No reports yet. Create your first one below, or load a starter template.</p>
+<ul class="reports-list" id="report-list"></ul>
+<div class="new-report-row">
+<label class="sr-only" for="new-name">New report title</label>
+<input type="text" id="new-name" placeholder="New report title" maxlength="120">
+<button class="btn" type="button" id="new-report">Create</button>
+</div>
+<p class="error" id="new-error" role="alert"></p>
+<h3>Starter templates</h3>
+<p class="muted">Real standard experiments. Observation tables in templates are sample data — replace them with your own measurements.</p>
+<label for="template-select">Choose a template</label>
+<select id="template-select">
+<option value="">— Pick a template —</option>
+<option value="pendulum">Simple Pendulum — Period vs Length</option>
+<option value="ohm">Ohm's Law — Voltage vs Current</option>
+</select>
+<button class="btn ghost" type="button" id="load-template" style="margin-top:.5rem">Load template as a new report</button>
+<button class="btn warn" type="button" id="delete-report" style="margin-top:1rem">Delete open report</button>
+</aside>
+
+<div id="editor-wrap">
+<div id="editor"></div>
+</div>
+<div id="preview-wrap" hidden>
+<div id="preview"></div>
+<p class="muted no-print" style="text-align:center">This is how the printed report will look. Use “Print / Save as PDF” above to print it.</p>
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div>
+<p><strong>SP Lab Report</strong> — a free lab report builder that runs entirely in your browser.</p>
+<p>Developed by SP Siam Ahmed — Full Stack Web Developer, CEO Nlith Agency.<br>
+Project by <a href="https://nlith-agency.netlify.app/">Nlith Agency</a>.</p>
+</div>
+<nav aria-label="Footer navigation">
+<a href="index.html">Builder</a><a href="features.html">Features</a><a href="how-to.html">How to use</a><a href="faq.html">FAQ</a><a href="developer.html">Developer</a><a href="https://github.com/spiamahmed69/sp-lab-report">GitHub repository</a>
+</nav>
+</div></footer>
+<script src="js/modules/templates.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
